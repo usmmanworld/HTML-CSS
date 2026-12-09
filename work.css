@@ -1,0 +1,164 @@
+/* CSS VARIABLES */
+:root {
+    --primary: #6366f1;
+    --radius: 18px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ANIMATED GRADIENT */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(270deg, #0f172a, #2563eb, #9333ea);
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* GLASSMORPHISM */
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px #0002;
+    transition: 0.4s;
+}
+
+/* ADVANCED HOVER */
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px #0005;
+}
+
+/* GRADIENT TEXT */
+h1 {
+    background: linear-gradient(90deg, #fff, #a5b4fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* IMAGE ZOOM */
+img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+/* MODERN BUTTON */
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #6366f188;
+}
+
+/* RESPONSIVE GRID */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* CONTAINER QUERIES */
+.wrapper {
+    container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+    .card h2 {
+        font-size: 18px;
+    }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLL SNAP */
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.slider .card {
+    min-width: 250px;
+    scroll-snap-align: center;
+}
+
+/* RESPONSIVE FONT */
+h1 {
+    font-size: clamp(24px, 5vw, 50px);
+}
+
+/* MODERN COLOR MIX */
+.badge {
+    background: color-mix(in srgb, var(--primary) 70%, white);
+}
+
+/* FOCUS VISIBLE */
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+/* SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
